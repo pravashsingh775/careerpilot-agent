@@ -1,9 +1,11 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:4456C7,50:6C5CE7,100:00B894&height=190&section=header&text=CareerPilot%20Agent&fontSize=46&fontColor=ffffff&fontAlignY=38&desc=Autonomous%20AI%20Career%20Intelligence%20%26%20Live%20Opportunity%20Verification&descAlignY=60&descSize=16" alt="CareerPilot Agent Banner" width="100%" />
+<img src="./assets/banner.jpg" alt="CareerPilot Agent Banner" width="100%" />
 
-[![CI Pipeline](https://github.com/pravashsingh775/careerpilot-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/pravashsingh775/careerpilot-agent/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/Tests-19%20Passing%20(16%20API%2FCore%20%2B%203%20UI)-16a34a?style=for-the-badge&logo=pytest&logoColor=white)
+<br />
+
+[![CI Pipeline](https://img.shields.io/github/actions/workflow/status/pravashsingh775/careerpilot-agent/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI%20Pipeline)](https://github.com/pravashsingh775/careerpilot-agent/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/Tests-19%20Passing%20(16%20API%2FCore%20%2B%203%20UI)-16a34a?style=for-the-badge&logo=pytest&logoColor=white)](#-test-suite--ci-verification)
 ![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
@@ -87,6 +89,39 @@ flowchart LR
 
     FastAPI --> SQLite[("🗄️ SQLite DB<br/>career_scout.db")]:::db
     Parser --> Uploads[("📂 PDF Storage<br/>uploads/")]:::db
+```
+
+### 🔄 Autonomous Agent Execution Flow
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Candidate / User
+    participant UI as React 19 Dashboard
+    participant API as FastAPI Server
+    participant RP as Resume Parser
+    participant RS as Search & Verifier
+    participant MT as Calibrated Matcher
+    participant AI as LLM / Local Advisor
+
+    U->>UI: Upload PDF Resume
+    UI->>API: POST /api/resume/upload
+    API->>RP: Extract text (PyMuPDF + pdfplumber) & skills
+    RP-->>API: Structured skills, projects, gaps & contacts
+    API->>MT: Rescore tracked jobs & sync profile
+    MT-->>UI: Updated fit scores & readiness report
+
+    U->>UI: Run Career Scan (mode, location, company)
+    UI->>API: POST /api/research/scan
+    API->>RS: Query Tavily / Brave / Bing + SSRF-safe URL verify
+    RS-->>API: Deduplicated openings (VERIFIED OPEN / LIKELY OPEN / CLOSED)
+    API->>MT: Compute 0-100 fit score & match evidence
+    MT-->>UI: Ranked opportunities & coverage logs
+
+    U->>UI: Ask Career Advisor
+    UI->>API: POST /api/agent/chat
+    API->>AI: Grounded prompt (profile + resume + jobs)
+    AI-->>UI: Actionable gap & application plan
 ```
 
 ### 🎯 Match Scoring Architecture (`0–100` Scale)
@@ -225,6 +260,8 @@ All keys are optional—the app runs immediately in transparent **Demo + Local A
 ```text
 careerpilot-agent/
 ├── .github/workflows/ci.yml    # Automated Backend (pytest) + Frontend (vitest + build) CI
+├── assets/
+│   └── banner.jpg              # Project hero banner
 ├── CareerScoutAI.bat           # One-click Windows setup, build, and browser launcher
 ├── .env.example                # Environment template (search & OpenAI-compatible keys)
 ├── backend/
